@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<script>if (location.hostname.endsWith('github.io')) location.replace('https://tetanalysis.org/' + location.pathname.replace(/^\/TET\/?/, '') + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TET Route History</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/overview.css">
+<link rel="preload" as="fetch" crossorigin href="data/overview.json">
+<link rel="preload" as="fetch" crossorigin href="data/closure_study.json">
+<link rel="preload" as="fetch" crossorigin href="data/countries.json">
+<link rel="modulepreload" href="assets/js/lib/util.js">
+<link rel="modulepreload" href="assets/js/components/siteNav.js">
+<link rel="modulepreload" href="assets/js/components/evolution.js">
+<link rel="modulepreload" href="assets/js/components/yearMap.js">
+<link rel="modulepreload" href="assets/js/components/rankings.js">
+<link rel="modulepreload" href="assets/js/components/study.js">
+<link rel="modulepreload" href="assets/js/components/countryTable.js">
+<link rel="modulepreload" href="assets/js/components/ratioExplainer.js">
+<link rel="modulepreload" href="assets/js/core/pageMemory.js">
+<link rel="modulepreload" href="assets/js/core/analytics.js">
+<link rel="modulepreload" href="assets/js/lib/palette.js">
+<script type="module" src="assets/js/overview.js"></script>
+</head>
+<body>
+<nav class="sitenav" id="sitenav" aria-label="Site"></nav>
+<div class="wrap">
+  <header class="hero">
+    <h1>Trans Euro Trail route history</h1>
+    <p class="lede">Every TET track download since 2020, country by country: how the trail grew, how much of it is offroad, what was dropped and why,
+      and whether the trail gets its own tracks closed.</p>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <section class="verdict" id="verdict" aria-labelledby="verdict-h">
+    <h2 id="verdict-h">Does opening TET routes get offroad tracks closed?</h2>
+    <div id="verdict-body"><p class="hint">Loading…</p></div>
+  </section>
+
+  <h2>Rankings</h2>
+  <p class="hint">Top 5 and bottom 5 countries on each measure. Hover a row for details, click it for the country's page,
+    or <a href="#table">see every country in the table view</a>.</p>
+  <div class="rk-grid" id="rankings"></div>
+
+  <h2>Track evolution: the route on 1 January each year</h2>
+  <p class="hint">Every analysed country's route as it stood at the start of each year, added up, by road surface.</p>
+  <div id="evolution"></div>
+
+  <h2 id="map">The route on the map, year by year</h2>
+  <p class="hint">Every analysed country's route on 1 January of each year, coloured by road surface: the same versions as the chart above.
+    Pick a year, press Play, or click a bar of the chart. Hover a country for its numbers.</p>
+  <div id="ymap"></div>
+
+  <h2 id="study">The closure test</h2>
+  <p class="hint">If riding the TET made locals close tracks, tracks on the TET would be closed more often than similar tracks right next to it.
+    This compares the two in OpenStreetMap's full edit history. <a href="#ratio" data-needs="study">The ratio explained step by step</a></p>
+  <div id="study-body"></div>
+
+  <h2 id="table">Table view: every country's track</h2>
+  <p class="hint">Sort by any column, search, filter by status or by any value, and switch column groups on and off.
+    Hover a header for what it measures. The address keeps the view, so it can be shared.
+    <span data-needs="study">The closure columns compare each country's TET tracks with the tracks beside them: <a href="#ratio">how that works</a>.</span></p>
+  <div id="ctable"><p class="hint">Loading…</p></div>
+  <div class="muted" id="gen"></div>
+
+  <h2>All TET countries</h2>
+  <p class="hint">Analysed countries link to their page: timeline, map, surfaces and the possible reasons for each change.
+    The others have no usable TET route file.</p>
+  <div class="cgrid" id="cgrid"></div>
+</div>
+</body>
+</html>
